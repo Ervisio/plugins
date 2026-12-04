@@ -1,11 +1,11 @@
 {
   "id": "repo",
   "repo": "Ervisio/ErvisioRepo",
-  "version": "1.27.0",
-  "tag": "v1.27.0",
-  "asset": "repo-1.27.0.tar.gz",
-  "upstreamSha256": "13ac1a86fa97a5a4e4f4b72bae23bf8023d1fdf1687eda53be77ff11276bd73e",
-  "notes": "Imported content shows its real authors. Issues, pull requests, comments, reviews, review comments and releases imported from GitHub, GitLab, Gitea, Forgejo, Codeberg or SourceForge show the author's login, name and photo from the provider, link to the profile there and carry a small provider icon; local people carry a small Ervisio icon and link to their Ervisio profile. A local account that signs in with the provider still wins, and the user who started the import still owns the content for...",
+  "version": "1.32.0",
+  "tag": "v1.32.0",
+  "asset": "repo-1.32.0.tar.gz",
+  "upstreamSha256": "e5ed94b51ba06d250f67e205a30399dca7c141ba28b3533187d958c14a5f4ccf",
+  "notes": "**Runner labels set by the admin**: Admin > Runners > ⋯ > Edit labels sets custom labels on an instance runner (for example `emulator`), kept across restarts and matched like the labels the runner declares. API: `PUT /admin/actions/runners/{runnerId}/labels`; audit action `actions.runner_labels_set`. Migration 00630. **Automatic runner labels** from the latest resource report: `size-small`, `size-medium`, `size-large`, `size-xlarge` (each size the machine reaches in CPUs and memory), `gpu` an...",
   "manifest": {
     "name": "ErvisioRepo",
     "author": "Riccardo Reccia",
