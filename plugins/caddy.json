@@ -1,15 +1,15 @@
 {
   "id": "caddy",
   "repo": "Ervisio/plugin-caddy",
-  "version": "1.1.2",
-  "tag": "v1.1.2",
-  "asset": "caddy-1.1.2.tar.gz",
-  "upstreamSha256": "5edbb75e674e1d8ad1c6c9ee4830fe33b8326f706ea5176b67949e8e4c8d893e",
-  "notes": "Keep ErvisiOS content inside the Caddy window, with a fixed header/status bar and scrolling confined to the workspace. Fit the Caddyfile editor to resized windows.",
+  "version": "1.2.0",
+  "tag": "v1.2.0",
+  "asset": "caddy-1.2.0.tar.gz",
+  "upstreamSha256": "9b5453afd979b5899ced9c3803b7ee70a6b95eb842714dcb93ab5ec64e7c2c9f",
+  "notes": "Publish sites on the Tor network (.onion): a new site can go on Tor instead of the web, and any site can get a copy on Tor (\"Also on Tor\"), announced to Tor Browser with Onion-Location. Tor creates the address from a file of the plugin's own (/etc/tor/ervisio-caddy.torrc), checked with tor --verify-config and rolled back when refused; Caddy serves the site on 127.0.0.1 only. New permissions: Tor's version and service (show, start, reload, restart, enable), tor --verify-config, the hostname of...",
   "manifest": {
     "name": "Caddy",
     "author": "Ervisio team",
-    "description": "Manage the Caddy web server, installed on the system or in a Docker container: sites, reverse proxies, the Caddyfile with history and checks, certificates and access logs.",
+    "description": "Manage the Caddy web server, installed on the system or in a Docker container: sites, reverse proxies, sites on the Tor network (.onion), the Caddyfile with history and checks, certificates and access logs.",
     "homepage": "https://github.com/Ervisio/plugin-caddy",
     "icon": "globe",
     "color": "term",
@@ -282,11 +282,87 @@
           ],
           "description": "List the ports that programs listen on (suggestions for a reverse proxy)",
           "name": "ports"
+        },
+        {
+          "argv": [
+            "tor",
+            "--version"
+          ],
+          "description": "Read the version of Tor (to know whether it is installed)",
+          "name": "tor-version"
+        },
+        {
+          "argv": [
+            "systemctl",
+            "show",
+            "tor.service",
+            "--no-pager",
+            "--property=LoadState,ActiveState,SubState,UnitFileState"
+          ],
+          "description": "Read the state of tor.service",
+          "name": "tor-show"
+        },
+        {
+          "admin": true,
+          "args": [
+            {
+              "maxLen": 7,
+              "pattern": "start|reload|restart"
+            }
+          ],
+          "argv": [
+            "systemctl",
+            "{0}",
+            "tor.service"
+          ],
+          "description": "Start, reload or restart tor.service (after a change to the onion services)",
+          "name": "tor-service",
+          "timeoutSec": 120
+        },
+        {
+          "admin": true,
+          "argv": [
+            "systemctl",
+            "enable",
+            "--now",
+            "tor.service"
+          ],
+          "description": "Start tor.service and start it at boot (when the first onion site is created)",
+          "name": "tor-enable",
+          "timeoutSec": 120
+        },
+        {
+          "admin": true,
+          "argv": [
+            "tor",
+            "--verify-config",
+            "-f",
+            "/etc/tor/torrc"
+          ],
+          "description": "Check Tor's configuration before Tor reloads it",
+          "name": "tor-verify",
+          "timeoutSec": 60
+        },
+        {
+          "admin": true,
+          "args": [
+            {
+              "maxLen": 80,
+              "pattern": "/var/lib/tor/ervisio-caddy-[a-z0-9]{1,32}/hostname"
+            }
+          ],
+          "argv": [
+            "cat",
+            "{0}"
+          ],
+          "description": "Read the .onion address Tor created for a site (only the hostname file of the plugin's own onion services, never their keys)",
+          "name": "onion-hostname"
         }
       ],
       "files": {
         "read": [
           "/etc/caddy",
+          "/etc/tor",
           "/var/lib/ervisio-caddy",
           {
             "admin": true,
@@ -301,6 +377,10 @@
           {
             "admin": true,
             "path": "/etc/caddy"
+          },
+          {
+            "admin": true,
+            "path": "/etc/tor"
           },
           {
             "admin": true,
