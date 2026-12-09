@@ -1,11 +1,11 @@
 {
   "id": "repo",
   "repo": "Ervisio/ErvisioRepo",
-  "version": "1.32.0",
-  "tag": "v1.32.0",
-  "asset": "repo-1.32.0.tar.gz",
-  "upstreamSha256": "e5ed94b51ba06d250f67e205a30399dca7c141ba28b3533187d958c14a5f4ccf",
-  "notes": "**Runner labels set by the admin**: Admin > Runners > ⋯ > Edit labels sets custom labels on an instance runner (for example `emulator`), kept across restarts and matched like the labels the runner declares. API: `PUT /admin/actions/runners/{runnerId}/labels`; audit action `actions.runner_labels_set`. Migration 00630. **Automatic runner labels** from the latest resource report: `size-small`, `size-medium`, `size-large`, `size-xlarge` (each size the machine reaches in CPUs and memory), `gpu` an...",
+  "version": "1.35.0",
+  "tag": "v1.35.0",
+  "asset": "repo-1.35.0.tar.gz",
+  "upstreamSha256": "422c1815d9d35a0f6f2ba90ff5b23604b0e086b640292a797ecaeafc5a1e8475",
+  "notes": "**macOS jobs on Linux runners**: Linux runners with Docker also take the jobs of GitHub's macOS runners (`macos-latest`, `macos-26`, `macos-15`, `macos-14`, `macos-13`, `macos-15-intel`, `macos-latest-xlarge`, `macos-latest-large`) and run them in a container that builds for macOS by default: cargo and maturin target `aarch64-apple-darwin` (`x86_64-apple-darwin` for the Intel names) and link with zig through cargo-zigbuild, the cc crate and Go (`GOOS=darwin`) follow, and `lipo`, `otool`, `ins...",
   "manifest": {
     "name": "ErvisioRepo",
     "author": "Riccardo Reccia",
