@@ -1,11 +1,11 @@
 {
   "id": "repo",
   "repo": "Ervisio/ErvisioRepo",
-  "version": "1.35.0",
-  "tag": "v1.35.0",
-  "asset": "repo-1.35.0.tar.gz",
-  "upstreamSha256": "422c1815d9d35a0f6f2ba90ff5b23604b0e086b640292a797ecaeafc5a1e8475",
-  "notes": "**macOS jobs on Linux runners**: Linux runners with Docker also take the jobs of GitHub's macOS runners (`macos-latest`, `macos-26`, `macos-15`, `macos-14`, `macos-13`, `macos-15-intel`, `macos-latest-xlarge`, `macos-latest-large`) and run them in a container that builds for macOS by default: cargo and maturin target `aarch64-apple-darwin` (`x86_64-apple-darwin` for the Intel names) and link with zig through cargo-zigbuild, the cc crate and Go (`GOOS=darwin`) follow, and `lipo`, `otool`, `ins...",
+  "version": "1.36.0",
+  "tag": "v1.36.0",
+  "asset": "repo-1.36.0.tar.gz",
+  "upstreamSha256": "8508fd81ea4bf09d01590472beddca52b9374017238d664c8956133d2a48e3f8",
+  "notes": "**OAuth server for AI connectors** (MCP connector, phases M1–M2 of `docs/MCP-PLAN.md`, backend only): discovery at `/.well-known/oauth-protected-resource[/mcp]` (RFC 9728) and `/.well-known/oauth-authorization-server` (RFC 8414); dynamic client registration at `POST /oauth/register` (RFC 7591, public clients only, https or loopback redirect URIs, rate-limited per IP); `GET /oauth/authorize` with PKCE S256 and `resource=<base>/mcp` required, which sends the browser to the consent page `/oauth/...",
   "manifest": {
     "name": "ErvisioRepo",
     "author": "Riccardo Reccia",
