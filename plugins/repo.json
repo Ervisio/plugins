@@ -1,11 +1,11 @@
 {
   "id": "repo",
   "repo": "Ervisio/ErvisioRepo",
-  "version": "1.37.0",
-  "tag": "v1.37.0",
-  "asset": "repo-1.37.0.tar.gz",
-  "upstreamSha256": "b73fb87e6aa503009006f576995eb9efa9396172e56033c431f60ba93e04a9da",
-  "notes": "**Sign-in protection you can choose and see**: Admin > Authentication groups its settings (sign-in protection, sessions, passwords, two-factor, links) with plain labels, presets (Relaxed, Balanced, Strict, Custom, Off) and a readable preview of the waits. **Waiting now** lists the accounts and addresses slowed down on the website, over Git HTTPS and over SSH, with the last mistake (start of a token, SSH key fingerprint, client program, never a secret), the time left and an **Unlock** button....",
+  "version": "1.38.0",
+  "tag": "v1.38.0",
+  "asset": "repo-1.38.0.tar.gz",
+  "upstreamSha256": "a5755dd4dc2877a99e83d27d0b7794fac2025ecbf16a19985168d315d3356735",
+  "notes": "**A sidebar takes the place of the top bar.** Home, Notifications and My ToDo at the top; the open repository in a block of its own, always in the same place, with its sections one click away and the state of its latest run; then the pinned and the recent repositories, each with its build mark (green, red, or pulsing while a run is in progress). `B` reduces it to icons with labels; files, diffs and runs get the reduced sidebar by themselves, and the two choices are remembered separately. Unde...",
   "manifest": {
     "name": "ErvisioRepo",
     "author": "Riccardo Reccia",
