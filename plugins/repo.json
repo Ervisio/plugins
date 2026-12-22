@@ -1,11 +1,11 @@
 {
   "id": "repo",
   "repo": "Ervisio/ErvisioRepo",
-  "version": "1.36.0",
-  "tag": "v1.36.0",
-  "asset": "repo-1.36.0.tar.gz",
-  "upstreamSha256": "8508fd81ea4bf09d01590472beddca52b9374017238d664c8956133d2a48e3f8",
-  "notes": "**OAuth server for AI connectors** (MCP connector, phases M1–M2 of `docs/MCP-PLAN.md`, backend only): discovery at `/.well-known/oauth-protected-resource[/mcp]` (RFC 9728) and `/.well-known/oauth-authorization-server` (RFC 8414); dynamic client registration at `POST /oauth/register` (RFC 7591, public clients only, https or loopback redirect URIs, rate-limited per IP); `GET /oauth/authorize` with PKCE S256 and `resource=<base>/mcp` required, which sends the browser to the consent page `/oauth/...",
+  "version": "1.37.0",
+  "tag": "v1.37.0",
+  "asset": "repo-1.37.0.tar.gz",
+  "upstreamSha256": "b73fb87e6aa503009006f576995eb9efa9396172e56033c431f60ba93e04a9da",
+  "notes": "**Sign-in protection you can choose and see**: Admin > Authentication groups its settings (sign-in protection, sessions, passwords, two-factor, links) with plain labels, presets (Relaxed, Balanced, Strict, Custom, Off) and a readable preview of the waits. **Waiting now** lists the accounts and addresses slowed down on the website, over Git HTTPS and over SSH, with the last mistake (start of a token, SSH key fingerprint, client program, never a secret), the time left and an **Unlock** button....",
   "manifest": {
     "name": "ErvisioRepo",
     "author": "Riccardo Reccia",
